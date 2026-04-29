@@ -1,0 +1,110 @@
+# Brief de desarrollo — Semana 3
+## Proyecto: LabArchive
+
+### Objetivo general
+Desarrollar la versión final, optimizada y presentable del sistema, incorporando mejoras visuales, buenas prácticas de organización del código, responsividad y preparación para la presentación académica.
+
+---
+
+## 1. Estado actual del sistema
+
+LabArchive ya cuenta con:
+- interfaz funcional
+- registro dinámico de laboratorios
+- persistencia en LocalStorage
+- render dinámico
+- buscador por nombre
+- filtro por categoría
+- validaciones del formulario
+- diseño visual ya implementado
+
+La Semana 3 no debe rehacer el sistema, sino pulirlo, optimizarlo y presentarlo como producto final.
+
+---
+
+## 2. Objetivos de la Semana 3
+
+### UX/UI
+- Mejorar la apariencia general del sistema
+- Hacer la experiencia más clara, moderna y consistente
+- Refinar hero, tarjetas, botones, formulario y navegación
+
+### Funcionalidad completa
+El sistema debe permitir correctamente:
+- subir laboratorios
+- visualizarlos
+- buscarlos
+- filtrarlos
+- eliminarlos si ya fue implementado
+- descargar de forma simulada o visual
+
+### Persistencia
+- Usar correctamente LocalStorage
+- Asegurar que los datos se mantengan al recargar la página
+- Evitar errores por datos corruptos o ausentes
+
+### Optimización del código
+- Código limpio y entendible
+- Nombres claros en variables y funciones
+- Separación correcta entre HTML, CSS y JS
+- Evitar duplicación de lógica
+- Comentarios útiles solo donde aporten valor
+
+### Responsividad
+- Adaptación correcta a:
+  - celular
+  - tablet
+  - laptop / PC
+
+### Presentación final
+- El proyecto debe estar listo para mostrarse al docente
+- La demo debe ser clara, estable y fácil de explicar
+
+---
+
+## 3. Restricciones
+
+No se debe:
+- romper la lógica actual
+- rehacer el sistema desde cero
+- mezclar HTML, CSS y JS en un solo archivo
+- introducir backend
+- introducir Firebase si no es necesario
+- introducir login si no está completamente sólido
+- agregar extras que comprometan estabilidad
+
+---
+
+## 4. Prioridades reales de implementación
+
+### Prioridad alta
+- estabilidad
+- claridad visual
+- código limpio
+- responsividad
+- experiencia de uso
+
+### Prioridad media
+- microinteracciones
+- pulido visual
+- mensajes más claros
+- vacíos mejor resueltos
+
+### Prioridad baja / opcional
+- extras avanzados
+- publicación online
+- base de datos real
+- subida real de archivos
+
+---
+
+## 5. Criterios de éxito
+
+La Semana 3 será exitosa si:
+- no hay errores en consola
+- el sistema funciona correctamente de inicio a fin
+- se ve profesional y consistente
+- el diseño responde bien en distintos tamaños de pantalla
+- el código está más limpio que en Semana 2
+- la demo se puede presentar con seguridad
+- el proyecto transmite cierre y madurez técnica

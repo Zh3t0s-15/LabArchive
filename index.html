@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LabArchive — repositorio web académico para gestionar y consultar prácticas de laboratorio organizadas por nombre, autor y categoría.">
+  <meta name="theme-color" content="#07090F">
+  <title>LabArchive | Repositorio académico</title>
+
+  <!-- Space Grotesk · Inter · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Estilos globales -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- FONDO ANIMADO — canvas de partículas (aria-hidden: invisible para lectores de pantalla) -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CAPA 1: LANDING PÚBLICA
+       ═══════════════════════════════════════════════════════ -->
+  <div id="public-landing" class="view-layer" hidden>
+    <div class="landing-content">
+      <header class="landing-header anim-fade-down">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">LAB</span>
+          <span>LabArchive</span>
+        </div>
+      </header>
+
+      <main class="landing-main">
+        <div class="landing-hero">
+          <p class="landing-eyebrow anim-fade-up" style="--anim-delay: 0.1s">
+            <span class="eyebrow-dot" aria-hidden="true"></span> Plataforma académica v3.0
+          </p>
+          <h1 class="landing-title anim-fade-up" style="--anim-delay: 0.2s">
+            Tu repositorio académico, organizado y siempre disponible
+          </h1>
+          <p class="landing-description anim-fade-up" style="--anim-delay: 0.3s">
+            Gestiona, consulta y comparte prácticas de laboratorio en un entorno seguro y moderno diseñado para estudiantes y docentes.
+          </p>
+          <div class="landing-actions anim-fade-up" style="--anim-delay: 0.4s">
+            <button id="landing-login-btn" class="primary-button landing-btn" type="button">Iniciar sesión</button>
+            <a href="#landing-features" class="secondary-button landing-btn">Conocer características</a>
+          </div>
+        </div>
+        
+        <div id="landing-features" class="landing-features anim-fade-up" style="--anim-delay: 0.6s">
+           <div class="feature-card">
+             <div class="feature-icon">🔍</div>
+             <h3>Búsqueda inteligente</h3>
+             <p>Encuentra prácticas por categoría, autor o nombre en tiempo real.</p>
+           </div>
+           <div class="feature-card">
+             <div class="feature-icon">🔒</div>
+             <h3>Control de acceso</h3>
+             <p>Roles de docente y estudiante gestionados de forma segura vía Supabase Auth y RLS.</p>
+           </div>
+           <div class="feature-card">
+             <div class="feature-icon">☁️</div>
+             <h3>Almacenamiento Cloud</h3>
+             <p>Archivos y PDFs respaldados de forma segura en la nube, disponibles 24/7.</p>
+           </div>
+        </div>
+      </main>
+      
+      <footer class="landing-footer anim-fade-up" style="--anim-delay: 0.8s">
+        <p>LabArchive &mdash; 2026</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       CAPA 3: APP SHELL (DASHBOARD)
+       ═══════════════════════════════════════════════════════ -->
+  <div id="app-shell" class="view-layer" hidden>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a class="brand" href="index.html" aria-label="LabArchive, inicio">
+        <span class="brand-mark" aria-hidden="true">LAB</span>
+        <span>LabArchive</span>
+      </a>
+      <div class="nav-actions">
+        <a id="nav-upload-link" class="nav-button" href="subir.html" hidden>Subir laboratorio</a>
+        <button id="nav-login-button" class="nav-button nav-button-secondary" type="button">Iniciar sesion</button>
+        <div id="nav-user-chip" class="user-chip" hidden>
+          <div>
+            <strong id="nav-user-name">Usuario</strong>
+            <span id="nav-user-role">student</span>
+          </div>
+        </div>
+        <button id="nav-logout-button" class="nav-button nav-button-secondary" type="button" hidden>Cerrar sesion</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="page-shell">
+
+    <!-- ═══════════════════════════════════════════════════════
+         HERO — Split layout: copy (left) · metrics panel (right)
+         ═══════════════════════════════════════════════════════ -->
+    <section class="hero-section" aria-labelledby="titulo-repositorio">
+
+      <!-- Decorative background: orbs + dot grid (no funcional) -->
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow-a"></div>
+        <div class="hero-glow-b"></div>
+        <div class="hero-bg-grid"></div>
+      </div>
+
+      <!-- Two-column grid -->
+      <div class="hero-layout">
+
+        <!-- Left: main content -->
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span id="hero-eyebrow-text">Repositorio academico activo</span>
+          </p>
+          <h1 id="titulo-repositorio">
+            El repositorio central de tus prácticas académicas
+          </h1>
+          <p id="hero-description" class="hero-description">
+            LabArchive organiza laboratorios por nombre, autor y categoría
+            para facilitar su consulta dentro del entorno universitario.
+          </p>
+          <a id="hero-cta" class="hero-cta" href="#">
+            Iniciar sesion
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Right: metrics panel — IDs used by app.js stay intact -->
+        <aside class="hero-panel" aria-label="Estadísticas del repositorio">
+          <div class="panel-header">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="panel-label">Sistema activo</span>
+            <span class="panel-version">v3.0</span>
+          </div>
+          <ul class="hero-summary" aria-label="Resumen del repositorio">
+            <li>
+              <strong id="contador-laboratorios">10</strong>
+              <span>laboratorios</span>
+            </li>
+            <li>
+              <strong id="contador-categorias">8</strong>
+              <span>categorías</span>
+            </li>
+            <li>
+              <strong>100%</strong>
+              <span>funcional</span>
+            </li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         LISTADO DE LABORATORIOS
+         ═══════════════════════════════════════════════════════ -->
+    <section class="content-section" aria-labelledby="titulo-listado">
+
+      <div class="section-heading anim-section">
+        <h2 id="titulo-listado">Listado de laboratorios</h2>
+        <p>Prácticas académicas organizadas y disponibles para consulta en el repositorio.</p>
+      </div>
+
+      <div id="session-bar" class="session-bar">
+        <div class="session-copy">
+          <p id="session-bar-eyebrow" class="results-label">Acceso protegido</p>
+          <strong id="session-bar-title">Inicia sesion para entrar al repositorio.</strong>
+          <span id="session-bar-description">Los laboratorios y archivos se cargan desde Supabase con permisos reales por rol.</span>
+        </div>
+        <button id="session-bar-action" class="nav-button" type="button">Iniciar sesion</button>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="filter-bar">
+        <div>
+          <label class="visually-hidden" for="buscar-nombre">Buscar por nombre</label>
+          <input type="text" id="buscar-nombre" placeholder="Buscar laboratorio por nombre...">
+        </div>
+        <div>
+          <label class="visually-hidden" for="filtrar-categoria">Filtrar por categoría</label>
+          <select id="filtrar-categoria">
+            <option value="">Todas las categorías</option>
+            <option value="Redes">Redes</option>
+            <option value="Programación">Programación</option>
+            <option value="Cloud Computing">Cloud Computing</option>
+            <option value="Ciberseguridad">Ciberseguridad</option>
+            <option value="Base de Datos">Base de Datos</option>
+            <option value="Sistemas Operativos">Sistemas Operativos</option>
+            <option value="Desarrollo Web">Desarrollo Web</option>
+            <option value="Electrónica">Electrónica</option>
+          </select>
+        </div>
+        <div>
+          <label class="visually-hidden" for="ordenar-por">Ordenar por</label>
+          <select id="ordenar-por">
+            <option value="fecha-desc">Más reciente</option>
+            <option value="fecha-asc">Más antiguo</option>
+            <option value="nombre-asc">Nombre A–Z</option>
+            <option value="nombre-desc">Nombre Z–A</option>
+            <option value="categoria">Categoría</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button id="toggle-favoritos" class="filter-chip" type="button" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            Favoritos
+          </button>
+          <button id="limpiar-filtros" class="filter-chip filter-chip-clear" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      <div class="results-bar" aria-live="polite">
+        <div class="results-copy">
+          <p class="results-label">Vista actual</p>
+          <strong id="resultados-total">0 laboratorios visibles</strong>
+          <span id="resultados-contexto">Mostrando todo el repositorio.</span>
+        </div>
+        <div class="results-metrics" aria-label="Indicadores de la vista">
+          <span id="favoritos-total" class="results-chip">0 favoritos guardados</span>
+          <span id="orden-activo-label" class="results-chip">Orden: Más reciente</span>
+        </div>
+      </div>
+
+      <!-- GRID — app.js inyecta .lab-card articles aquí -->
+      <div id="laboratorios-lista" class="lab-grid" aria-live="polite"></div>
+
+      <!-- Estado vacío — visible cuando no hay resultados -->
+      <p id="laboratorios-vacio" class="empty-state" hidden>
+        No existen laboratorios para mostrar en esta vista.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <p>LabArchive — Repositorio Web de Laboratorios Académicos &mdash; 2026</p>
+  </footer>
+
+  </div> <!-- Cierre de #app-shell -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Partículas: carga al final para no bloquear el contenido -->
+  <script src="js/particles.js"></script>
+</body>
+</html>

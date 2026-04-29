@@ -1,0 +1,371 @@
+La estructura y el alcance salen del PDF del proyecto, y la identidad visual fue consolidada a partir del material que generó Claude.
+
+# Brief de desarrollo — Semana 1
+## Proyecto: LabArchive
+
+### Nombre del sistema
+**LabArchive — Repositorio Web de Laboratorios Académicos**
+
+---
+
+## 1. Descripción general del sistema
+
+**LabArchive** es una aplicación web orientada a la gestión y consulta de laboratorios académicos. Su propósito es centralizar el registro, visualización y organización de prácticas desarrolladas en el entorno universitario, permitiendo a la comunidad académica acceder de manera ordenada a recursos clasificados por nombre, autor y categoría.
+
+El sistema está planteado como un repositorio académico digital con enfoque limpio, estructurado y profesional, pensado para crecer progresivamente en las siguientes etapas del proyecto.
+
+---
+
+## 2. Objetivo de la Semana 1
+
+Construir la base estructural y visual del sistema **sin lógica avanzada**, desarrollando una primera versión funcional en HTML, CSS y JavaScript básico que permita visualizar laboratorios ficticios en pantalla, con una interfaz clara, académica y ordenada.
+
+---
+
+## 3. Usuarios del sistema
+
+### Estudiante
+Consulta los laboratorios disponibles en el repositorio y utiliza el sistema como apoyo para revisar material académico de referencia.
+
+### Docente
+Revisa y organiza los laboratorios vinculados a sus asignaturas, además de publicar material de apoyo para sus estudiantes.
+
+### Coordinador académico
+Supervisa el contenido general del repositorio y mantiene una visión organizada de los laboratorios disponibles por área académica.
+
+---
+
+## 4. Alcance exacto de la Semana 1
+
+### Sí debe incluir
+- Definición formal del sistema.
+- Nombre del sistema.
+- Objetivo breve.
+- Identificación de usuarios.
+- Diseño de interfaz mediante mockups.
+- Página principal `index.html`.
+- Página de registro `subir.html`.
+- Estilos visuales completos en `styles.css`.
+- Diseño limpio, ordenado y académico.
+- Uso de colores, tipografías y contenedores.
+- Diseño tipo tarjetas para mostrar laboratorios.
+- Archivo `data.js` con al menos 10 laboratorios ficticios.
+- Visualización de esos laboratorios en pantalla mediante JavaScript básico.
+- Navegación simple entre páginas.
+
+### No debe incluir todavía
+- LocalStorage.
+- Firebase.
+- Base de datos.
+- Backend.
+- Login o autenticación.
+- Buscador funcional.
+- Filtros funcionales.
+- Validaciones avanzadas.
+- Descarga real de archivos.
+- Subida real de archivos.
+- Funcionalidades de Semana 2 o Semana 3.
+
+---
+
+## 5. Tecnologías a utilizar
+
+- **HTML5** para la estructura del sistema.
+- **CSS3** para la presentación visual.
+- **JavaScript (ES6)** para mostrar datos simulados en pantalla.
+- Sin frameworks externos.
+- Sin dependencias innecesarias.
+
+---
+
+## 6. Estructura obligatoria del proyecto
+
+```text
+labarchive/
+│
+├── index.html
+├── subir.html
+│
+├── css/
+│   └── styles.css
+│
+├── js/
+│   ├── data.js
+│   └── app.js
+│
+├── assets/
+│   └── img/
+│
+└── docs/
+    └── brief-semana1.md
+Criterio de organización
+index.html mostrará el listado de laboratorios.
+subir.html contendrá el formulario visual de registro.
+styles.css centralizará toda la identidad visual del sistema.
+data.js almacenará los 10 laboratorios simulados.
+app.js se encargará de leer data.js y renderizar las tarjetas en pantalla.
+La capa de datos y la capa visual deben estar separadas.
+7. Identidad visual obligatoria
+
+El sistema debe transmitir una apariencia institucional, académica, limpia y profesional.
+
+Tipografía
+Inter, sans-serif.
+Pesos recomendados: 400 y 500.
+Paleta de color
+Color primario: #185FA5
+Color de acento / hover: #378ADD
+Fondo general: #F5F5F5
+Fondo de tarjetas: #FFFFFF
+Texto principal: #1F2937
+Texto secundario: #64748B
+Bordes suaves: #D9E2EC
+Fondo de badges de categoría: #E8F1FB
+Reglas visuales
+Navbar uniforme en index.html y subir.html.
+Diseño basado en tarjetas.
+Tarjetas con border-radius: 12px.
+Inputs y botones con border-radius: 8px.
+Buen espaciado y jerarquía visual.
+Sin sombras intensas ni decoración excesiva.
+Interfaz moderna, sobria y ordenada.
+El color primario debe usarse con criterio en botones, enlaces activos, badges o elementos destacados, sin sobrecargar la interfaz.
+Recomendación técnica para CSS
+
+Se deben usar variables CSS en :root para manejar la paleta de colores y mantener consistencia.
+
+Variables recomendadas:
+
+:root {
+  --color-primary: #185FA5;
+  --color-primary-hover: #378ADD;
+  --color-background: #F5F5F5;
+  --color-surface: #FFFFFF;
+  --color-text: #1F2937;
+  --color-text-muted: #64748B;
+  --color-border: #D9E2EC;
+  --color-badge-bg: #E8F1FB;
+  --radius-card: 12px;
+  --radius-control: 8px;
+}
+8. Navegación entre páginas
+
+La navegación de la Semana 1 debe ser simple y directa.
+
+En index.html
+Mostrar el nombre del sistema en el encabezado.
+Incluir un botón o enlace visible con el texto: “Subir laboratorio”.
+Ese botón debe dirigir a subir.html.
+En subir.html
+Mantener el mismo encabezado visual.
+Incluir un enlace o botón con el texto: “Volver al inicio”.
+Ese botón debe dirigir a index.html.
+
+No se necesita una navegación más compleja en esta fase.
+
+9. Mockups funcionales
+Mockup 1 — Página principal (index.html)
+
+Objetivo de la pantalla:
+Mostrar el repositorio de laboratorios disponibles de manera visual y ordenada.
+
+Componentes principales:
+
+Navbar con nombre del sistema y botón “Subir laboratorio”.
+Título principal.
+Descripción breve del sistema.
+Sección de listado de laboratorios.
+Tarjetas uniformes.
+Footer simple.
+
+Esquema textual:
+
+[Navbar: LabArchive | Subir laboratorio]
+
+[Título principal del repositorio]
+[Descripción breve del sistema]
+
+[Listado de laboratorios]
+ ├─ Tarjeta 1: nombre, autor, categoría, fecha, descripción, botón de descarga
+ ├─ Tarjeta 2: nombre, autor, categoría, fecha, descripción, botón de descarga
+ ├─ Tarjeta 3: nombre, autor, categoría, fecha, descripción, botón de descarga
+ ...
+
+[Footer]
+Mockup 2 — Formulario de subida (subir.html)
+
+Objetivo de la pantalla:
+Mostrar un formulario visual para registrar un laboratorio, sin implementar todavía lógica avanzada.
+
+Componentes principales:
+
+Navbar consistente con la página principal.
+Título de sección.
+Texto breve explicativo.
+Formulario limpio y ordenado.
+Botón principal de acción.
+Enlace o botón para volver al inicio.
+Footer simple.
+
+Campos obligatorios del formulario:
+
+Nombre del laboratorio
+Autor
+Categoría
+Descripción
+Archivo
+
+Esquema textual:
+
+[Navbar: LabArchive | Volver al inicio]
+
+[Título: Registrar laboratorio]
+[Texto breve explicativo]
+
+[Formulario]
+ ├─ Nombre del laboratorio
+ ├─ Autor
+ ├─ Categoría
+ ├─ Descripción
+ ├─ Archivo
+ └─ Botón “Registrar” o “Publicar”
+
+[Footer]
+Mockup 3 — Vista de resultados
+
+Objetivo de la pantalla:
+Representar visualmente cómo se mostrarán los laboratorios dentro del sistema cuando sean consultados o visualizados.
+
+Componentes principales:
+
+Navbar.
+Título de sección.
+Área de resultados con tarjetas.
+Mensaje visual en caso de no existir coincidencias.
+
+Esquema textual:
+
+[Navbar]
+
+[Título de sección: Resultados]
+
+[Listado de laboratorios en tarjetas]
+ ├─ Nombre
+ ├─ Autor
+ ├─ Categoría
+ ├─ Fecha
+ └─ Botón de descarga
+
+[Mensaje visual si no existen coincidencias]
+10. Requisitos visuales de las tarjetas
+
+Cada tarjeta de laboratorio debe mostrar como mínimo:
+
+Nombre del laboratorio
+Autor
+Categoría
+Fecha simulada
+Descripción breve
+Botón visual de descarga
+Criterios de diseño
+Todas las tarjetas deben conservar la misma estructura.
+Deben verse limpias y consistentes.
+Deben usar un fondo blanco sobre fondo general claro.
+Deben tener bordes suaves y bien definidos.
+Deben mantener buena separación entre elementos.
+Deben ser legibles y ordenadas.
+11. Requisitos visuales del formulario
+
+El formulario en subir.html debe:
+
+verse limpio y profesional;
+usar etiquetas claras;
+tener campos alineados;
+mantener coherencia con el estilo general;
+usar botones visualmente consistentes;
+conservar suficiente espacio entre bloques.
+
+No debe tener todavía validaciones complejas ni envío real.
+
+12. Datos simulados obligatorios
+
+El archivo js/data.js debe contener al menos 10 laboratorios ficticios, coherentes con un entorno académico y tecnológico.
+
+Categorías sugeridas
+Redes
+Programación
+Cloud Computing
+Ciberseguridad
+Base de Datos
+Sistemas Operativos
+Desarrollo Web
+Electrónica
+Cada laboratorio simulado debe incluir
+nombre
+autor
+categoría
+fecha
+descripción breve
+referencia visual para botón de descarga
+
+Los datos deben sentirse realistas y útiles para mostrar el sistema.
+
+13. Requisito de arquitectura para crecimiento futuro
+
+Aunque en esta etapa no se implementará almacenamiento real, el proyecto debe quedar preparado para ampliarse en la Semana 2 y Semana 3.
+
+Por ello:
+
+la data debe estar separada del render;
+data.js debe actuar como fuente de datos simulados;
+app.js debe encargarse únicamente de la visualización;
+HTML, CSS y JS deben mantenerse desacoplados.
+
+Esto permitirá añadir más adelante:
+
+registro dinámico,
+búsqueda,
+filtros,
+persistencia,
+mejoras visuales,
+sin rehacer la estructura base.
+14. Instrucciones de implementación para Codex
+
+Al generar el código, se debe respetar estrictamente lo siguiente:
+
+Trabajar solo sobre estos archivos:
+index.html
+subir.html
+css/styles.css
+js/data.js
+js/app.js
+No crear archivos extra innecesarios.
+No implementar funciones de Semana 2 o 3.
+Respetar exactamente la identidad visual definida en este brief.
+Usar HTML semántico.
+Mantener separación entre estructura, estilos y scripts.
+Mostrar los laboratorios simulados en pantalla desde data.js.
+Dejar el proyecto listo para abrir en navegador.
+15. Resultado esperado al finalizar la Semana 1
+
+Al finalizar esta etapa, el proyecto debe entregar:
+
+Estructura del proyecto organizada.
+index.html funcional y visualmente clara.
+subir.html funcional a nivel visual.
+styles.css con identidad visual consistente.
+data.js con 10 laboratorios ficticios.
+app.js mostrando esos laboratorios en pantalla.
+Mockups definidos.
+Navegación básica entre páginas.
+Interfaz limpia, académica y profesional.
+16. Nota importante de alcance
+
+Esta primera entrega no debe confundirse con la implementación completa del sistema.
+La prioridad de la Semana 1 es construir una base sólida, clara y profesional sobre la cual se desarrollarán las funcionalidades interactivas en la Semana 2 y los refinamientos finales en la Semana 3.
+
+17. Resumen ejecutivo
+
+LabArchive será un repositorio web académico con diseño profesional y arquitectura simple.
+En la Semana 1 se desarrollará exclusivamente su base estructural y visual: definición del sistema, mockups, páginas HTML, estilos CSS y datos simulados visibles en pantalla.
+El proyecto debe quedar limpio, ordenado, desacoplado y preparado para crecer progresivamente sin adelantar funciones fuera del alcance actual.

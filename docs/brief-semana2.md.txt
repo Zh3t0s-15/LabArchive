@@ -1,0 +1,11 @@
+registro dinámico
+LocalStorage
+render dinámico
+buscador por nombre
+filtro por categoría
+validaciones
+no backend
+no login
+no Firebase
+no Google Drive
+no funciones de Semana 3
